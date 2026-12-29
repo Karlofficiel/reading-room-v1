@@ -1,0 +1,970 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#24140f">
+    <title>The Reading Room — Lire. Échanger. Grandir.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --ink: #24140f;
+            --coffee: #42261b;
+            --brown: #70452e;
+            --copper: #b77a51;
+            --cream: #f4eadc;
+            --paper: #fcf8f1;
+            --muted: #917a68;
+            --line: #e3d4c3;
+            --serif: 'Cormorant Garamond', Georgia, serif;
+            --script: 'Allura', cursive;
+            --sans: 'DM Sans', sans-serif
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--sans)
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        button {
+            font: inherit
+        }
+
+        .shell {
+            max-width: 1220px;
+            margin: auto;
+            padding: 0 6.4vw
+        }
+
+        .topbar {
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .brand img {
+            width: 56px;
+            height: 56px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 1px solid #b98968
+        }
+
+        .brand-name {
+            font: 600 20px/1 var(--serif);
+            letter-spacing: .04em
+        }
+
+        .brand-name span {
+            display: block;
+            font: 10px var(--sans);
+            letter-spacing: .26em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-top: 5px
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            font-size: 12px;
+            letter-spacing: .06em;
+            color: #57473c
+        }
+
+        .nav a:hover {
+            color: var(--copper)
+        }
+
+        .nav-cta,
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 20px;
+            background: var(--coffee);
+            color: var(--cream);
+            border-radius: 2px;
+            font-size: 12px;
+            letter-spacing: .04em;
+            transition: .2s
+        }
+
+        .nav-cta:hover,
+        .button:hover {
+            background: #825238;
+            transform: translateY(-1px)
+        }
+
+        .menu {
+            display: none;
+            background: none;
+            border: 0;
+            color: var(--ink);
+            font-size: 24px
+        }
+
+        .hero {
+            position: relative;
+            min-height: 640px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--ink);
+            overflow: hidden
+        }
+
+        .hero-copy {
+            padding: 82px 4vw 74px max(6.4vw, calc((100vw - 1220px)/2));
+            color: var(--cream);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            z-index: 1
+        }
+
+        .eyebrow {
+            font-size: 10px;
+            letter-spacing: .32em;
+            text-transform: uppercase;
+            color: #d7b79b
+        }
+
+        .hero h1 {
+            font: 500 clamp(62px, 8vw, 108px)/.78 var(--serif);
+            letter-spacing: -.055em;
+            margin: 26px 0 28px
+        }
+
+        .hero h1 em {
+            font: clamp(64px, 8.6vw, 118px)/.82 var(--script);
+            font-style: normal;
+            letter-spacing: -.025em;
+            display: block;
+            color: #e4b998;
+            margin: 4px 0 0 -3px
+        }
+
+        .hero-sub {
+            font: 400 22px/1.35 var(--serif);
+            color: #f3dfca;
+            max-width: 410px;
+            margin: 0 0 12px
+        }
+
+        .hero-copy p {
+            font-size: 13px;
+            line-height: 1.8;
+            color: #c8b4a2;
+            max-width: 420px;
+            margin: 0 0 28px
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px
+        }
+
+        .button.light {
+            background: var(--cream);
+            color: var(--ink)
+        }
+
+        .text-link {
+            font-size: 12px;
+            color: #e3c5aa;
+            border-bottom: 1px solid #9d775e;
+            padding: 0 0 4px
+        }
+
+        .hero-art {
+            position: relative;
+            min-height: 640px;
+            background: linear-gradient(90deg, #24140f 0%, rgba(36, 20, 15, .1) 30%), url('assets/flyer-reading-room.jpeg') center 43%/cover
+        }
+
+        .hero-art:after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, rgba(25, 13, 9, .18), transparent 45%)
+        }
+
+        .hero-stamp {
+            position: absolute;
+            bottom: 28px;
+            right: 36px;
+            z-index: 1;
+            border: 1px solid rgba(246, 226, 204, .5);
+            border-radius: 50%;
+            width: 88px;
+            height: 88px;
+            display: grid;
+            place-items: center;
+            color: #f1d8c0;
+            font: 14px/1.15 var(--serif);
+            text-align: center;
+            transform: rotate(10deg)
+        }
+
+        .hero-stamp b {
+            font: 24px var(--script);
+            font-weight: 400
+        }
+
+        .marquee {
+            background: #e9d7c2;
+            color: #61412d;
+            padding: 13px 20px;
+            text-align: center;
+            font: 12px var(--serif);
+            letter-spacing: .26em;
+            text-transform: uppercase
+        }
+
+        .marquee span {
+            color: #a66c48;
+            margin: 0 20px
+        }
+
+        .section {
+            padding: 100px 0
+        }
+
+        .section-head {
+            text-align: center;
+            max-width: 640px;
+            margin: 0 auto 50px
+        }
+
+        .kicker {
+            font-size: 10px;
+            letter-spacing: .3em;
+            text-transform: uppercase;
+            color: #9a6748
+        }
+
+        .section h2 {
+            font: 500 clamp(42px, 5vw, 64px)/.95 var(--serif);
+            margin: 14px 0 18px;
+            letter-spacing: -.03em
+        }
+
+        .section h2 em {
+            font: 1.08em var(--script);
+            color: #a86e4b
+        }
+
+        .section-head p {
+            color: #74665b;
+            font: 16px/1.7 var(--serif);
+            margin: 0
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 9vw;
+            align-items: center
+        }
+
+        .about-visual {
+            min-height: 465px;
+            background: linear-gradient(145deg, #e5d3be, #c69a77 55%, #6b4029);
+            position: relative;
+            display: grid;
+            place-items: center;
+            overflow: hidden
+        }
+
+        .about-visual:before {
+            content: '';
+            position: absolute;
+            width: 270px;
+            height: 340px;
+            background: linear-gradient(120deg, #663b27, #301910);
+            box-shadow: 16px 18px 35px #3b241b6b;
+            transform: rotate(-8deg);
+            border: 9px solid #d3b18d
+        }
+
+        .about-visual:after {
+            content: 'A good story\A brings us closer';
+            white-space: pre;
+            text-align: center;
+            position: absolute;
+            color: #efd9c0;
+            font: 28px/1.3 var(--script);
+            transform: rotate(-8deg);
+            width: 220px
+        }
+
+        .book-stack {
+            position: absolute;
+            bottom: 42px;
+            right: 32px;
+            width: 190px;
+            height: 25px;
+            background: #5e3726;
+            box-shadow: 0 9px #b8855f, 0 18px #43261a, 0 28px #d3ad8a, 0 38px #6c422d;
+            transform: rotate(-6deg);
+            z-index: 2
+        }
+
+        .about-copy h2 {
+            text-align: left
+        }
+
+        .about-copy p {
+            font: 17px/1.75 var(--serif);
+            color: #66594f
+        }
+
+        .note {
+            border-left: 2px solid #b17b56;
+            padding: 8px 0 8px 18px;
+            margin: 27px 0;
+            color: #815c42;
+            font: 22px/1.25 var(--script)
+        }
+
+        .signature {
+            font: 31px var(--script);
+            color: #986343
+        }
+
+        .activities {
+            background: #f1e7da
+        }
+
+        .activity-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px
+        }
+
+        .activity {
+            background: var(--paper);
+            padding: 29px 27px 31px;
+            border: 1px solid #e9ddcf;
+            min-height: 215px
+        }
+
+        .activity-icon {
+            width: 42px;
+            height: 42px;
+            border: 1px solid #c69a77;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: #8b5839;
+            font-size: 20px;
+            margin-bottom: 23px
+        }
+
+        .activity h3 {
+            font: 600 26px/1 var(--serif);
+            margin: 0 0 11px
+        }
+
+        .activity p {
+            font: 14px/1.65 var(--serif);
+            color: #77695d;
+            margin: 0
+        }
+
+        .activities-foot {
+            text-align: center;
+            margin-top: 32px;
+            font: 20px var(--script);
+            color: #9a6748
+        }
+
+        .formula {
+            padding: 80px 0
+        }
+
+        .formula-card {
+            background: var(--ink);
+            color: var(--cream);
+            padding: 58px 7%;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 30px;
+            position: relative;
+            overflow: hidden
+        }
+
+        .formula-card:after {
+            content: '♡';
+            position: absolute;
+            right: 29%;
+            top: -65px;
+            font: 220px var(--serif);
+            color: #ffffff0b
+        }
+
+        .formula-card .kicker {
+            color: #d5ad8d
+        }
+
+        .formula-card h2 {
+            font: 500 48px/.95 var(--serif);
+            margin: 15px 0
+        }
+
+        .formula-card p {
+            color: #c7b4a2;
+            font: 16px/1.55 var(--serif);
+            max-width: 510px;
+            margin: 0
+        }
+
+        .price {
+            text-align: center;
+            position: relative;
+            z-index: 1
+        }
+
+        .price strong {
+            display: block;
+            font: 600 48px/.95 var(--serif);
+            color: #f0d4b7;
+            white-space: nowrap
+        }
+
+        .price span {
+            display: block;
+            font-size: 11px;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            margin-top: 12px;
+            color: #c5ac96
+        }
+
+        .price .button {
+            margin-top: 24px;
+            background: #e6c5a5;
+            color: #2b1a12
+        }
+
+        .gallery {
+            background: #e9d7c2
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1.25fr .85fr .85fr;
+            gap: 14px
+        }
+
+        .gallery-card {
+            min-height: 300px;
+            position: relative;
+            overflow: hidden;
+            background: #9a6748
+        }
+
+        .gallery-card:nth-child(1) {
+            background: linear-gradient(160deg, #342017, #946342 58%, #d2a77e)
+        }
+
+        .gallery-card:nth-child(2) {
+            background: linear-gradient(25deg, #352018, #68422f 50%, #b78a62)
+        }
+
+        .gallery-card:nth-child(3) {
+            background: linear-gradient(145deg, #6e4c36, #ceb08e 55%, #51301f)
+        }
+
+        .gallery-card:before {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 72%;
+            left: 24%;
+            top: 14%;
+            background: linear-gradient(135deg, #d6b18a, #71452f 75%);
+            box-shadow: 12px 16px 24px #25160f61;
+            transform: rotate(-7deg);
+            border: 8px solid #ead8c2
+        }
+
+        .gallery-card:nth-child(2):before {
+            width: 44%;
+            height: 62%;
+            left: 27%;
+            top: 18%;
+            background: repeating-linear-gradient(0deg, #4c2e21 0 23px, #c39063 24px 28px);
+            transform: rotate(6deg)
+        }
+
+        .gallery-card:nth-child(3):before {
+            width: 55%;
+            height: 56%;
+            left: 22%;
+            top: 21%;
+            background: linear-gradient(135deg, #382218 0 49%, #d8bc9c 50%);
+            transform: rotate(-4deg)
+        }
+
+        .gallery-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 35px 20px 18px;
+            background: linear-gradient(transparent, #1c100bba);
+            color: #fff4e8;
+            font: 22px var(--serif)
+        }
+
+        .gallery-label span {
+            display: block;
+            font: 10px var(--sans);
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: #e3c5aa;
+            margin-bottom: 5px
+        }
+
+        .contact {
+            background: var(--paper);
+            text-align: center;
+            padding: 100px 0
+        }
+
+        .contact-card {
+            max-width: 750px;
+            margin: auto;
+            padding: 0 24px
+        }
+
+        .contact h2 {
+            font-size: 58px
+        }
+
+        .contact p {
+            font: 17px/1.7 var(--serif);
+            color: #716257;
+            max-width: 510px;
+            margin: 0 auto 28px
+        }
+
+        .whatsapp {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #765039;
+            color: #fff5e9;
+            padding: 14px 23px;
+            border-radius: 3px;
+            font-size: 13px
+        }
+
+        .phone {
+            margin-top: 15px;
+            color: #9c755b;
+            font: 21px var(--serif)
+        }
+
+        footer {
+            background: #21130e;
+            color: #bda996;
+            padding: 28px 6.4vw;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 10px;
+            letter-spacing: .13em;
+            text-transform: uppercase
+        }
+
+        .footer-brand {
+            font: 20px var(--serif);
+            letter-spacing: .04em;
+            text-transform: none;
+            color: #f3e3d3
+        }
+
+        footer a {
+            color: #e4c4a5
+        }
+
+        @media(max-width:850px) {
+            .shell {
+                padding: 0 6vw
+            }
+
+            .nav {
+                gap: 15px
+            }
+
+            .hero {
+                grid-template-columns: 1fr .8fr
+            }
+
+            .hero-copy {
+                padding-left: 6vw
+            }
+
+            .hero-art {
+                background-position: 58% center
+            }
+
+            .activity-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .gallery-card:first-child {
+                grid-column: span 2;
+                min-height: 260px
+            }
+
+            .about-grid {
+                gap: 5vw
+            }
+        }
+
+        @media(max-width:640px) {
+            .topbar {
+                height: 76px
+            }
+
+            .brand img {
+                width: 47px;
+                height: 47px
+            }
+
+            .brand-name {
+                font-size: 18px
+            }
+
+            .menu {
+                display: block
+            }
+
+            .nav {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                z-index: 5;
+                background: var(--paper);
+                padding: 22px 6vw;
+                box-shadow: 0 14px 20px #24140f17;
+                flex-direction: column;
+                align-items: flex-start
+            }
+
+            .nav.open {
+                display: flex
+            }
+
+            .nav-cta {
+                margin-top: 5px
+            }
+
+            .hero {
+                display: flex;
+                flex-direction: column
+            }
+
+            .hero-copy {
+                padding: 68px 7vw 49px
+            }
+
+            .hero h1 {
+                font-size: 75px
+            }
+
+            .hero h1 em {
+                font-size: 83px
+            }
+
+            .hero-sub {
+                font-size: 20px
+            }
+
+            .hero-art {
+                min-height: 360px;
+                background-position: center 42%;
+                background-image: linear-gradient(0deg, rgba(36, 20, 15, .03), rgba(36, 20, 15, .03)), url('assets/flyer-reading-room.jpeg')
+            }
+
+            .hero-stamp {
+                width: 72px;
+                height: 72px;
+                font-size: 12px
+            }
+
+            .marquee {
+                font-size: 10px;
+                letter-spacing: .14em;
+                padding: 12px 5px
+            }
+
+            .marquee span {
+                margin: 0 8px
+            }
+
+            .section {
+                padding: 72px 0
+            }
+
+            .section-head {
+                margin-bottom: 35px
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 34px
+            }
+
+            .about-visual {
+                min-height: 390px
+            }
+
+            .about-copy h2 {
+                font-size: 48px
+            }
+
+            .activity-grid {
+                grid-template-columns: 1fr
+            }
+
+            .activity {
+                min-height: 0
+            }
+
+            .formula {
+                padding: 56px 0
+            }
+
+            .formula-card {
+                grid-template-columns: 1fr;
+                padding: 39px 28px;
+                text-align: center
+            }
+
+            .formula-card h2 {
+                font-size: 42px
+            }
+
+            .formula-card p {
+                margin: auto
+            }
+
+            .price {
+                margin-top: 8px
+            }
+
+            .price strong {
+                font-size: 42px
+            }
+
+            .gallery-grid {
+                gap: 10px
+            }
+
+            .gallery-card {
+                min-height: 220px
+            }
+
+            .gallery-card:first-child {
+                min-height: 240px
+            }
+
+            .gallery-label {
+                font-size: 18px;
+                padding: 30px 12px 12px
+            }
+
+            .contact h2 {
+                font-size: 49px
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+                padding: 24px 18px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar shell"><a class="brand" href="#accueil" aria-label="The Reading Room, accueil"><img
+                src="assets/logo-reading-room.jpg" alt="Logo The Reading Room"><span class="brand-name">The Reading
+                Room<span>Club de lecture</span></span></a><button class="menu" aria-label="Ouvrir le menu"
+            aria-expanded="false">☰</button>
+        <nav class="nav" aria-label="Navigation principale">
+            <a href="#accueil">Accueil</a><a href="#apropos">Àpropos</a>
+            <a href="#activites">Activités</a>
+            <a href="#galerie">Galerie</a>
+            <a href="#contact">Contact</a><a class="nav-cta" href="#contact">Rejoindre le club</a></nav>
+    </header>
+    <main>
+        <section class="hero" id="accueil">
+            <div class="hero-copy"><span class="eyebrow">Un club de lecture pour grandir ensemble</span>
+                <h1>The <em>Reading</em> Room</h1>
+                <div class="hero-sub">Une nouvelle page s’écrit… ♡</div>
+                <p>Des histoires à partager, des idées à faire grandir et de belles rencontres autour des livres.</p>
+                <div class="hero-actions"><a class="button light" href="#activites">Découvrir le club</a><a
+                        class="text-link" href="#apropos">Notre histoire ↓</a></div>
+            </div>
+            <div class="hero-art" role="img" aria-label="Ambiance chaleureuse de bibliothèque inspirée du flyer">
+                <div class="hero-stamp">Lire<br><b>ensemble</b></div>
+            </div>
+        </section>
+        <div class="marquee">Lecture <span>✦</span> Échanges <span>✦</span> Découvertes <span>✦</span> Ensemble</div>
+        <section class="section shell" id="apropos">
+            <div class="about-grid">
+                <div class="about-visual" aria-label="Illustration décorative de livre">
+                    <div class="book-stack"></div>
+                </div>
+                <div class="about-copy"><span class="kicker">À propos du club</span>
+                    <h2>Plus qu’une lecture,<br><em>une rencontre.</em></h2>
+                    <p>The Reading Room est un club de lecture pensé pour celles et ceux qui aiment découvrir de
+                        nouveaux livres, partager leurs impressions et apprendre les uns des autres.</p>
+                    <p>Chaque rencontre est une invitation à ouvrir un livre, écouter un autre point de vue et faire
+                        grandir une communauté de lecteurs.</p>
+                    <div class="note">Read more. Share more. Grow together. ♡</div><span class="signature">Bienvenue
+                        dans notre salon de lecture</span>
+                </div>
+            </div>
+        </section>
+        <section class="section activities" id="activites">
+            <div class="shell">
+                <div class="section-head"><span class="kicker">À vivre ensemble</span>
+                    <h2>Au <em>programme</em></h2>
+                    <p>Des rendez-vous simples et inspirants pour faire de la lecture un plaisir partagé.</p>
+                </div>
+                <div class="activity-grid">
+                    <article class="activity">
+                        <div class="activity-icon">▤</div>
+                        <h3>Lectures communes</h3>
+                        <p>Découvrons un livre ensemble, puis partageons nos passages et impressions préférés.</p>
+                    </article>
+                    <article class="activity">
+                        <div class="activity-icon">✧</div>
+                        <h3>Jeux littéraires</h3>
+                        <p>Des défis, des quiz et des personnages mystères pour jouer avec les histoires.</p>
+                    </article>
+                    <article class="activity">
+                        <div class="activity-icon">✎</div>
+                        <h3>Notes & fiches</h3>
+                        <p>Gardons une trace des idées, citations et leçons qui nous accompagnent.</p>
+                    </article>
+                    <article class="activity">
+                        <div class="activity-icon">▱</div>
+                        <h3>Recommandations</h3>
+                        <p>Des suggestions de lecture à découvrir et à retrouver dans nos ressources PDF.</p>
+                    </article>
+                    <article class="activity">
+                        <div class="activity-icon">♧</div>
+                        <h3>Échanges & débats</h3>
+                        <p>Écoutons les interprétations de chacun dans un espace bienveillant.</p>
+                    </article>
+                    <article class="activity">
+                        <div class="activity-icon">☆</div>
+                        <h3>Quiz mensuel</h3>
+                        <p>Testons nos connaissances et célébrons les lecteurs avec une petite récompense.</p>
+                    </article>
+                </div>
+                <div class="activities-foot">Chaque page partagée nous rapproche ♡</div>
+            </div>
+        </section>
+        <section class="formula shell">
+            <div class="formula-card">
+                <div><span class="kicker">La nouvelle formule</span>
+                    <h2>Un petit geste,<br>de grandes histoires.</h2>
+                    <p>Une contribution mensuelle pour soutenir le club et profiter de l’ensemble de ses activités et
+                        avantages.</p>
+                </div>
+                <div class="price"><strong>500 FCFA</strong><span>par mois</span><a class="button" href="#contact">Je
+                        rejoins le club</a></div>
+            </div>
+        </section>
+        <section class="section gallery" id="galerie">
+            <div class="shell">
+                <div class="section-head"><span class="kicker">Nos instants lecture</span>
+                    <h2>Un coin pour <em>s’évader</em></h2>
+                    <p>Des livres, des idées et des moments qui donnent envie de tourner la prochaine page.</p>
+                </div>
+                <div class="gallery-grid">
+                    <article class="gallery-card">
+                        <div class="gallery-label"><span>Découvrir</span>Une histoire à la fois</div>
+                    </article>
+                    <article class="gallery-card">
+                        <div class="gallery-label"><span>Échanger</span>Nos idées en partage</div>
+                    </article>
+                    <article class="gallery-card">
+                        <div class="gallery-label"><span>Grandir</span>Au fil des pages</div>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <section class="contact" id="contact">
+            <div class="contact-card"><span class="kicker">La prochaine page commence ici</span>
+                <h2>Prêt(e) à tourner<br><em>la page avec nous ?</em></h2>
+                <p>Écris-nous sur WhatsApp pour en savoir plus sur le club et rejoindre The Reading Room.</p><a
+                    class="whatsapp" href="https://wa.me/237692307269" target="_blank" rel="noopener"><span
+                        aria-hidden="true">◉</span> Infos & inscriptions sur WhatsApp</a>
+                <div class="phone">+237 692 307 269</div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <span class="footer-brand">The Reading Room ♡</span>
+         <span class="footer-brand">© 2026 Conçu et développé par G6Coders. Tous droits réservés.</span>
+         <span>Lecture · Échanges · Découvertes · Ensemble</span><a
+            href="#accueil">Retour en haut ↑</a>
+    </footer>
+
+    <script>
+        const menu = document.querySelector('.menu'), nav = document.querySelector('.nav');
+         menu.addEventListener('click', () => { const open = nav.classList.toggle('open');
+         menu.setAttribute('aria-expanded', open) }); nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false') }));
+    </script>
+</body>
+
+</html>
